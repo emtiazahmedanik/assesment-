@@ -22,7 +22,8 @@
   "error": {
     "title": "Couldn't load notices",
     "message": "Check your connection and try again.",
-    "refresh": "Couldn't refresh. Please try again."
+    "mark_read": "Couldn't mark as read",
+    "mark_all": "Couldn't mark all as read"
   },
   "time": {
     "now": "Just now",
@@ -38,5 +39,10 @@
     "5": "Fri",
     "6": "Sat",
     "7": "Sun"
+  },
+  "mark_all_read": "Mark all read",
+  "debug": {
+    "load": "Fail next load",
+    "save": "Fail next save"
   }
 }

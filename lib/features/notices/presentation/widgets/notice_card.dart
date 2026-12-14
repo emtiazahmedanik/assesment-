@@ -1,12 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../domain/notice.dart';
 
 class NoticeCard extends StatelessWidget {
-  const NoticeCard({super.key, required this.notice});
+  const NoticeCard({
+    super.key,
+    required this.notice,
+    required this.expanded,
+    required this.onTap,
+  });
 
   final Notice notice;
+  final bool expanded;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +22,7 @@ class NoticeCard extends StatelessWidget {
     final unread = !notice.isRead;
 
     return Opacity(
-      opacity: unread ? 1 : 0.55,
+      opacity: unread || expanded ? 1 : 0.55,
       child: Card(
         margin: EdgeInsets.zero,
         elevation: 0,
@@ -26,27 +34,48 @@ class NoticeCard extends StatelessWidget {
                 : theme.colorScheme.outlineVariant,
           ),
         ),
-        child: ListTile(
-          leading: Icon(_icon),
-          title: Text(
-            notice.title(context.locale.languageCode),
-            style: TextStyle(
-              fontWeight: unread ? FontWeight.bold : FontWeight.normal,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            ListTile(
+              onTap: onTap,
+              leading: Icon(_icon),
+              title: Text(
+                notice.title(context.locale.languageCode),
+                style: TextStyle(
+                  fontWeight: unread ? FontWeight.bold : FontWeight.normal,
+                ),
+              ),
+              subtitle: Text(
+                '${_time(notice.publishedAt)} · '
+                '${'category.${notice.category}'.tr()}',
+              ),
+              trailing: unread
+                  ? Text(
+                      '● ${'new'.tr()}',
+                      style: TextStyle(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  : null,
             ),
-          ),
-          subtitle: Text(
-            '${_time(notice.publishedAt)} · '
-            '${'category.${notice.category}'.tr()}',
-          ),
-          trailing: unread
-              ? Text(
-                  '● ${'new'.tr()}',
-                  style: TextStyle(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                )
-              : null,
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              alignment: Alignment.topCenter,
+              child: expanded
+                  ? Padding(
+                      padding: EdgeInsets.all(
+                        theme.extension<AppSpacing>()!.md,
+                      ),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(notice.body(context.locale.languageCode)),
+                      ),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+          ],
         ),
       ),
     );
