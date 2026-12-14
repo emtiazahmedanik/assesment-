@@ -1,1 +1,42 @@
-{ "notices": "Notices" }
+{
+  "notices": "Notices",
+  "new": "New",
+  "retry": "Retry",
+  "filter": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "category": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "empty": {
+    "title": "No notices yet",
+    "message": "New notices from your school show up here"
+  },
+  "caught_up": {
+    "title": "You're all caught up",
+    "message": "There are no unread notices"
+  },
+  "error": {
+    "title": "Couldn't load notices",
+    "message": "Check your connection and try again.",
+    "refresh": "Couldn't refresh. Please try again."
+  },
+  "time": {
+    "now": "Just now",
+    "minutes": "{} min ago",
+    "hours": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "weekday": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat",
+    "7": "Sun"
+  }
+}
