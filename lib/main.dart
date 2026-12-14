@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/notices/data/notice_repository_impl.dart';
+import 'features/notices/domain/notice_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,6 +18,9 @@ Future<void> main() async {
       fallbackLocale: const Locale('en'),
       child: ProviderScope(
         retry: (retryCount, error) => null,
+        overrides: [
+          noticeRepositoryProvider.overrideWithValue(NoticeRepositoryImpl()),
+        ],
         child: const NoticeApp(),
       ),
     ),
@@ -33,7 +39,6 @@ class NoticeApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      debugShowCheckedModeBanner: false,
     );
   }
 }

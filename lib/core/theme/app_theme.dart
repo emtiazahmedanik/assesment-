@@ -17,17 +17,15 @@ ThemeData buildTheme(Brightness brightness) {
   const ink = Color(0xFF0F2530);
   final isLight = brightness == Brightness.light;
 
-  final scheme = ColorScheme.fromSeed(
-    seedColor: primary,
-    brightness: brightness,
-  ).copyWith(
-    primary: primary,
-    primaryContainer: isLight ? const Color(0xFFE6F6FA) : null,
-    onPrimaryContainer: isLight ? ink : null,
-    error: const Color(0xFFE5484D),
-    surface: isLight ? Colors.white : ink,
-    onSurface: isLight ? ink : const Color(0xFFE6F6FA),
-  );
+  final scheme =
+      ColorScheme.fromSeed(seedColor: primary, brightness: brightness).copyWith(
+        primary: primary,
+        primaryContainer: isLight ? const Color(0xFFE6F6FA) : null,
+        onPrimaryContainer: isLight ? ink : null,
+        error: const Color(0xFFE5484D),
+        surface: isLight ? Colors.white : ink,
+        onSurface: isLight ? ink : const Color(0xFFE6F6FA),
+      );
 
   return ThemeData(colorScheme: scheme, extensions: const [AppSpacing()]);
 }
