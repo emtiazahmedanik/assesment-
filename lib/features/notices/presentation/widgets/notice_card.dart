@@ -46,9 +46,20 @@ class NoticeCard extends StatelessWidget {
                   fontWeight: unread ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
-              subtitle: Text(
-                '${_time(notice.publishedAt)} · '
-                '${'category.${notice.category}'.tr()}',
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${_time(notice.publishedAt)} · '
+                    '${'category.${notice.category}'.tr()}',
+                  ),
+                  if (notice.link != null)
+                    Chip(
+                      avatar: const Icon(Icons.attach_file),
+                      label: Text('attachment'.tr()),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                ],
               ),
               trailing: unread
                   ? Text(

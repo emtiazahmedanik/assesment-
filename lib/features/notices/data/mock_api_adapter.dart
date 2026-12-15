@@ -59,10 +59,14 @@ class MockApiAdapter implements HttpClientAdapter {
 
     if (isGet && path == '/notices') {
       final unread = options.uri.queryParameters['filter'] == 'unread';
+      final empty = debugSwitch.emptyNextLoad;
+      debugSwitch.emptyNextLoad = false;
       return _json({
         'server_time': DateTime.now().toIso8601String(),
-        // To test the empty state, replace the next line with: 'notices': [],
-        'notices': notices.where((n) => !unread || !n['is_read']).toList(),
+        
+        'notices': empty
+            ? []
+            : notices.where((n) => !unread || !n['is_read']).toList(),
       });
     }
 

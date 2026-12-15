@@ -43,6 +43,10 @@
   "mark_all_read": "Mark all read",
   "debug": {
     "load": "Fail next load",
-    "save": "Fail next save"
-  }
+    "save": "Fail next save",
+    "empty_load": "Empty next load"
+  },
+  "language": "বাংলা",
+  "toggle_theme": "Light / dark mode",
+  "attachment": "Attachment"
 }

@@ -16,6 +16,7 @@ abstract class Notice with _$Notice {
     required String bodyBn,
     required DateTime publishedAt,
     required bool isRead,
+    String? link,
   }) = _Notice;
 
   factory Notice.fromJson(Map<String, dynamic> json) => _$NoticeFromJson(json);

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/debug/debug_switch.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/theme_mode_provider.dart';
 import '../domain/notice.dart';
 import 'notices_providers.dart';
 import 'widgets/notice_card.dart';
@@ -65,11 +66,17 @@ class NoticesScreen extends ConsumerWidget {
                   ),
             child: Text('mark_all_read'.tr()),
           ),
-          if (kDebugMode)
-            PopupMenuButton<VoidCallback>(
-              icon: const Icon(Icons.bug_report_outlined),
-              onSelected: (action) => action(),
-              itemBuilder: (_) => [
+          PopupMenuButton<VoidCallback>(
+            onSelected: (action) => action(),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: () => context.setLocale(
+                  Locale(context.locale.languageCode == 'en' ? 'bn' : 'en'),
+                ),
+                child: Text('language'.tr()),
+              ),
+
+              if (kDebugMode) ...[
                 PopupMenuItem(
                   value: () => debugSwitch.failNextLoad = true,
                   child: Text('debug.load'.tr()),
@@ -78,8 +85,28 @@ class NoticesScreen extends ConsumerWidget {
                   value: () => debugSwitch.failNextSave = true,
                   child: Text('debug.save'.tr()),
                 ),
+                PopupMenuItem(
+                  value: () => debugSwitch.emptyNextLoad = true,
+                  child: Text('debug.empty_load'.tr()),
+                ),
               ],
+            ],
+          ),
+          IconButton(
+            tooltip: 'toggle_theme'.tr(),
+            icon: Icon(
+              Theme.of(context).brightness == Brightness.dark
+                  ? Icons.dark_mode
+                  : Icons.light_mode,
             ),
+            onPressed: () => ref
+                .read(appThemeModeProvider.notifier)
+                .set(
+                  Theme.of(context).brightness == Brightness.dark
+                      ? ThemeMode.light
+                      : ThemeMode.dark,
+                ),
+          ),
         ],
       ),
       body: switch (notices) {
@@ -106,12 +133,17 @@ class _Content extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final space = Theme.of(context).extension<AppSpacing>()!;
-    final unreadOnly = ref.watch(unreadOnlyProvider);
+    final filter = ref.watch(selectedFilterProvider);
+    final unreadOnly = filter == NoticeFilter.unread;
     final expandedId = ref.watch(expandedIdProvider);
     // An open card stays in the Unread list until it is closed.
-    final visible = unreadOnly
-        ? all.where((n) => !n.isRead || n.id == expandedId).toList()
-        : all;
+    final visible = all.where((n) {
+      return switch (filter) {
+        NoticeFilter.all => true,
+        NoticeFilter.unread => !n.isRead || n.id == expandedId,
+        _ => n.category == filter.name,
+      };
+    }).toList();
 
     Future<void> refresh() async {
       ref.invalidate(noticesProvider);
@@ -143,13 +175,19 @@ class _Content extends ConsumerWidget {
           child: Wrap(
             spacing: space.sm,
             children: [
-              for (final value in [false, true])
+              for (final value in NoticeFilter.values)
                 ChoiceChip(
-                  label: Text((value ? 'filter.unread' : 'filter.all').tr()),
-                  selected: unreadOnly == value,
+                  label: Text(
+                    switch (value) {
+                      NoticeFilter.all => 'filter.all',
+                      NoticeFilter.unread => 'filter.unread',
+                      _ => 'category.${value.name}',
+                    }.tr(),
+                  ),
+                  selected: filter == value,
                   onSelected: (_) {
                     ref.read(expandedIdProvider.notifier).close();
-                    ref.read(unreadOnlyProvider.notifier).set(value);
+                    ref.read(selectedFilterProvider.notifier).set(value);
                   },
                 ),
             ],

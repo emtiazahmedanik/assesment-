@@ -50,12 +50,14 @@ class Notices extends _$Notices {
   }
 }
 
-@riverpod
-class UnreadOnly extends _$UnreadOnly {
-  @override
-  bool build() => false;
+enum NoticeFilter { all, unread, exams, classes, general }
 
-  void set(bool value) => state = value;
+@riverpod
+class SelectedFilter extends _$SelectedFilter {
+  @override
+  NoticeFilter build() => NoticeFilter.all;
+
+  void set(NoticeFilter value) => state = value;
 }
 
 /// The one card that is open, if any.

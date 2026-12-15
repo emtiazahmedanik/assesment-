@@ -18,7 +18,8 @@
       "body_en": "The final exam routine is now available.",
       "body_bn": "বার্ষিক পরীক্ষার রুটিন এখন পাওয়া যাচ্ছে।",
       "published_at": "2026-12-14T08:00:00",
-      "is_read": false
+      "is_read": false,
+      "link": "https://example.com/files/n_006.pdf"
     },
     {
       "id": "n_003",
@@ -78,7 +79,8 @@
       "body_en": "Model Test 1 results are now available.",
       "body_bn": "মডেল টেস্ট ১-এর ফলাফল এখন পাওয়া যাচ্ছে।",
       "published_at": "2026-12-11T15:30:00",
-      "is_read": false
+      "is_read": false,
+      "link": "https://example.com/files/n_009.pdf"
     },
     {
       "id": "n_008",
@@ -98,7 +100,8 @@
       "body_en": "Finish Chemistry chapter 3 questions by Wednesday.",
       "body_bn": "বুধবারের মধ্যে রসায়নের ৩য় অধ্যায়ের প্রশ্নগুলো শেষ করুন।",
       "published_at": "2026-12-10T18:20:00",
-      "is_read": false
+      "is_read": false,
+      "link": "https://example.com/files/n_011.pdf"
     },
     {
       "id": "n_010",

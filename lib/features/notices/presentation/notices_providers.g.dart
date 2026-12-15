@@ -53,50 +53,51 @@ abstract class _$Notices extends $AsyncNotifier<List<Notice>> {
   }
 }
 
-@ProviderFor(UnreadOnly)
-final unreadOnlyProvider = UnreadOnlyProvider._();
+@ProviderFor(SelectedFilter)
+final selectedFilterProvider = SelectedFilterProvider._();
 
-final class UnreadOnlyProvider extends $NotifierProvider<UnreadOnly, bool> {
-  UnreadOnlyProvider._()
+final class SelectedFilterProvider
+    extends $NotifierProvider<SelectedFilter, NoticeFilter> {
+  SelectedFilterProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'unreadOnlyProvider',
+        name: r'selectedFilterProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$unreadOnlyHash();
+  String debugGetCreateSourceHash() => _$selectedFilterHash();
 
   @$internal
   @override
-  UnreadOnly create() => UnreadOnly();
+  SelectedFilter create() => SelectedFilter();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(bool value) {
+  Override overrideWithValue(NoticeFilter value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<bool>(value),
+      providerOverride: $SyncValueProvider<NoticeFilter>(value),
     );
   }
 }
 
-String _$unreadOnlyHash() => r'877dc8bf25eae7d5c98e1a2e8ff81ddce6b3af3d';
+String _$selectedFilterHash() => r'2aa2cf1208dde38f96230e7d36dff2eb1fa686d0';
 
-abstract class _$UnreadOnly extends $Notifier<bool> {
-  bool build();
+abstract class _$SelectedFilter extends $Notifier<NoticeFilter> {
+  NoticeFilter build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<bool, bool>;
+    final ref = this.ref as $Ref<NoticeFilter, NoticeFilter>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<bool, bool>,
-              bool,
+              AnyNotifier<NoticeFilter, NoticeFilter>,
+              NoticeFilter,
               Object?,
               Object?
             >;
