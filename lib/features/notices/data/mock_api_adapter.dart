@@ -63,7 +63,7 @@ class MockApiAdapter implements HttpClientAdapter {
       debugSwitch.emptyNextLoad = false;
       return _json({
         'server_time': DateTime.now().toIso8601String(),
-        
+
         'notices': empty
             ? []
             : notices.where((n) => !unread || !n['is_read']).toList(),
