@@ -51,3 +51,6 @@ The debug items in the menu appear only in debug builds.
 ## AI usage
 
 I used an AI assistant (Claude) for planning, much of the code and fixing setup errors. My prompts are listed in [PROMPTS.md](PROMPTS.md).
+
+## Recording and ScreenShots
+https://drive.google.com/drive/folders/12wt_P3MdnXML_4HK0qV4EXSbG6_Lao9d?usp=sharing
